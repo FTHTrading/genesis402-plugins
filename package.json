@@ -1,0 +1,14 @@
+{
+  "name": "genesis402-plugins-repo",
+  "private": true,
+  "type": "module",
+  "description": "Genesis402 by UnyKorn: check-before-you-pay plugins for agent frameworks (not published from this root).",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "sync-core": "node scripts/sync-core.mjs",
+    "test:root": "node --test shared/test/*.test.mjs test/*.test.mjs",
+    "test": "node scripts/test-all.mjs"
+  }
+}

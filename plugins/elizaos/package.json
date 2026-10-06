@@ -1,0 +1,55 @@
+{
+  "name": "plugin-genesis402",
+  "version": "0.1.0",
+  "description": "Genesis402 by UnyKorn: check an address before your agent pays, trades with or approves it. Plain-language verdict (pass, review, block) from public sanctions, scam-list and on-chain signals, priced per call over x402. Price shown before you pay; never holds keys.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "images",
+    "README.md",
+    "LICENSE"
+  ],
+  "author": "UnyKorn LLC <kevan@unykorn.org>",
+  "license": "MIT",
+  "homepage": "https://genesis402.com",
+  "repository": "github:FTHTrading/genesis402-plugins",
+  "keywords": [
+    "elizaos-plugin",
+    "eliza-plugin",
+    "x402",
+    "genesis402",
+    "pre-transaction-check",
+    "risk-signals"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"require('fs').cpSync('src/vendor','dist/vendor',{recursive:true})\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.ts",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@elizaos/core": ">=1.7.2 <2"
+  },
+  "devDependencies": {
+    "@elizaos/core": "1.7.2",
+    "@types/node": "24.19.1",
+    "typescript": "5.9.3"
+  },
+  "agentConfig": {
+    "actions": [
+      "CHECK_ADDRESS"
+    ]
+  }
+}

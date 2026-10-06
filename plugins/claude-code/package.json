@@ -1,0 +1,11 @@
+{
+  "name": "genesis402-claude-code-plugin-tests",
+  "private": true,
+  "type": "module",
+  "description": "Test harness only. The Claude Code plugin itself is .claude-plugin/, .mcp.json and skills/; nothing here is published to npm.",
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "genesis402-mcp": "0.3.10"
+  }
+}

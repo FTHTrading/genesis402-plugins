@@ -1,0 +1,12 @@
+{
+  "name": "genesis402",
+  "owner": { "name": "UnyKorn LLC", "email": "kevan@unykorn.org" },
+  "description": "Genesis402 by UnyKorn: check-before-you-pay tools for AI agents, paid per call over x402.",
+  "plugins": [
+    {
+      "name": "genesis402",
+      "source": "./plugins/claude-code",
+      "description": "Check an address before you pay, trade with or approve it. Price shown before you pay; never holds keys."
+    }
+  ]
+}

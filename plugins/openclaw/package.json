@@ -1,0 +1,7 @@
+{
+  "name": "genesis402-openclaw-skill-tests",
+  "private": true,
+  "type": "module",
+  "description": "Test harness only. The ClawHub skill is the genesis402-check/ folder; nothing here is published to npm.",
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

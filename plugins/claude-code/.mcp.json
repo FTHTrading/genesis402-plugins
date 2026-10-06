@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "genesis402": {
+      "command": "npx",
+      "args": ["-y", "genesis402-mcp@0.4.0"],
+      "env": { "GENESIS402_LIVE": "0", "GENESIS402_PAYER_KEY": "" }
+    }
+  }
+}

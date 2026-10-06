@@ -1,0 +1,11 @@
+{
+  "name": "genesis402",
+  "displayName": "Genesis402 by UnyKorn",
+  "version": "0.1.0",
+  "description": "Check a wallet, token or contract address before you pay, trade with or approve it. Plain-language verdict (pass, review, block) from public sanctions, scam-list and on-chain signals, paid per call over x402. Price shown before you pay; never holds keys.",
+  "author": { "name": "UnyKorn LLC", "email": "kevan@unykorn.org", "url": "https://genesis402.com" },
+  "homepage": "https://genesis402.com",
+  "repository": "https://github.com/FTHTrading/genesis402-plugins",
+  "license": "MIT",
+  "keywords": ["x402", "genesis402", "pre-transaction-check", "risk-signals", "mcp"]
+}

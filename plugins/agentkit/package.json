@@ -1,0 +1,60 @@
+{
+  "name": "genesis402-agentkit",
+  "version": "0.1.0",
+  "description": "Genesis402 by UnyKorn: Coinbase AgentKit action provider that checks an address before your agent pays, trades with or approves it. Plain-language verdict (pass, review, block), price shown before paying, paid through the AgentKit wallet over x402. Never holds keys.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "author": "UnyKorn LLC <kevan@unykorn.org>",
+  "license": "MIT",
+  "homepage": "https://genesis402.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FTHTrading/genesis402-plugins.git",
+    "directory": "plugins/agentkit"
+  },
+  "keywords": [
+    "agentkit",
+    "coinbase-agentkit",
+    "action-provider",
+    "x402",
+    "genesis402",
+    "pre-transaction-check"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"require('fs').cpSync('src/vendor','dist/vendor',{recursive:true})\"",
+    "test": "node --import ./test/register-agentkit-stub.mjs --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build",
+    "typecheck:real": "tsc -p tsconfig.real.json --noEmit"
+  },
+  "peerDependencies": {
+    "@coinbase/agentkit": ">=0.10.4 <0.12",
+    "zod": "^3.23.8"
+  },
+  "dependencies": {
+    "@x402/evm": "2.28.0",
+    "@x402/fetch": "2.28.0",
+    "reflect-metadata": "0.2.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.1",
+    "typescript": "5.9.3",
+    "zod": "3.25.76"
+  }
+}
