@@ -17,5 +17,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run shared plugin test suite
-        run: npm run test:root
+      - name: Run deterministic offline plugin test suite (191 tests)
+        run: node --test shared/test/*.test.mjs
