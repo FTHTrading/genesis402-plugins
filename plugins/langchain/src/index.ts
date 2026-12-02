@@ -58,3 +58,10 @@ export function createGenesis402CheckTool(options: Genesis402CheckToolOptions = 
     { name: "genesis402_check_address", description: DESCRIPTION, schema: checkAddressSchema }
   );
 }
+
+export {
+  createLangChainMintErc8004Tool,
+  checkAgentIdentity8004,
+  resolveChainProfile,
+  type LangChainMintErc8004Input,
+} from "./mint-erc8004.ts";

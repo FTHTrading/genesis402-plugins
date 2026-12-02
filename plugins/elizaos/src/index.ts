@@ -83,3 +83,10 @@ export const genesis402Plugin: Plugin = {
 };
 
 export default genesis402Plugin;
+
+export {
+  createElizaMintErc8004Action,
+  checkAgentIdentity8004,
+  resolveChainProfile,
+  type ElizaMintErc8004Params,
+} from "./mint-erc8004.ts";

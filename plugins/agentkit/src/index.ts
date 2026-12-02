@@ -128,3 +128,10 @@ Reflect.defineMetadata("design:paramtypes", [WalletProvider, Object], Genesis402
 }
 
 export const genesis402ActionProvider = (config: Genesis402ActionProviderConfig = {}) => new Genesis402ActionProvider(config);
+
+export {
+  createMintErc8004Action,
+  checkAgentIdentity8004,
+  resolveChainProfile,
+  type MintErc8004Input,
+} from "./mint-erc8004.ts";
