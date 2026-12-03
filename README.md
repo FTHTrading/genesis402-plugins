@@ -10,7 +10,7 @@ Operated by UnyKorn LLC (Wyoming). Contact: kevan@unykorn.org
 |---|---|---|---|---|
 | `plugins/elizaos` | ElizaOS 1.x | action `CHECK_ADDRESS` | nothing by itself (no first-party x402 wallet in core 1.x); forwards a payment another plugin signed | LOCAL/DEMO |
 | `plugins/agentkit` | Coinbase AgentKit | action provider, action `check_address` | the AgentKit wallet provider's signer, Base mainnet, pinned to the quote by an x402 client policy | LOCAL/DEMO (tested against a typed stub of AgentKit) |
-| `plugins/claude-code` | Claude Code | skill `check-before-you-pay` + `genesis402-mcp@0.4.0` | the user's own wallet signs; Claude passes `payment_signature`; the server is started with `GENESIS402_LIVE=0` and an empty `GENESIS402_PAYER_KEY`; the quote guard is genesis402-mcp 0.4.0's own, not the shared core | LOCAL/DEMO; publish gated on 0.4.0 being on npm (F-31-11) |
+| `plugins/claude-code` | Claude Code | skill `check-before-you-pay` + `genesis402-mcp` (`genesis402-mcp@0.3.13` published on npm; `.mcp.json` pins `0.4.0`) | the user's own wallet signs; Claude passes `payment_signature`; the server is started with `GENESIS402_LIVE=0` and an empty `GENESIS402_PAYER_KEY`; the quote guard is genesis402-mcp 0.4.0's own, not the shared core | LOCAL/DEMO; publish gated on 0.4.0 being on npm (F-31-11) |
 | `plugins/openclaw` | OpenClaw / ClawHub | skill `genesis402-check` | the user's own wallet signs; signature on stdin or in `GENESIS402_PAYMENT_SIGNATURE` | LOCAL/DEMO |
 | `plugins/langchain` | LangChain JS | tool `genesis402_check_address` | the caller's own x402 payer, if supplied, run on the core's guarded fetch | LOCAL/DEMO |
 
@@ -68,4 +68,4 @@ Requires Node 22.18 or later (tests run TypeScript directly with Node's type str
 
 Licence: MIT, copyright UnyKorn LLC (`LICENSE`); the ClawHub skill is published as MIT-0.
 
-Process: FORGE task 31, see `.forge/`. Copy rules: `docs/decisions/ADR-0001-marketing-copy.md`.
+Copy rules & wording gates: enforced offline in [`test/repo.test.mjs`](test/repo.test.mjs).
