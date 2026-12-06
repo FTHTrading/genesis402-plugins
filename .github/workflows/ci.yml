@@ -16,6 +16,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - name: Run deterministic offline plugin test suite (191 tests)
-        run: node --test shared/test/*.test.mjs
+          node-version: '24'
+      - name: Install plugin test dependencies
+        run: |
+          for d in plugins/elizaos plugins/agentkit plugins/claude-code plugins/langchain; do
+            echo "Installing $d..."
+            (cd "$d" && npm ci --no-audit --no-fund)
+          done
+      - name: Run full repository and plugin test suites
+        run: npm test
