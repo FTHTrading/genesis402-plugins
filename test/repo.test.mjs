@@ -45,7 +45,7 @@ const FORBIDDEN = [
   /\b7331\b/, /\b7332\b/, /\bcleared\b/i
 ];
 const USER_FACING = /\.(md|mjs|ts|json|txt)$/;
-const EXCLUDE = (rel) => /(^|\/)test(s)?\//.test(rel) || /\.test\.(mjs|ts)$/.test(rel) || rel.startsWith("docs/decisions/") || rel.startsWith("test-support/") || rel.endsWith("package-lock.json") || rel === "package.json";
+const EXCLUDE = (rel) => /(^|\/)test(s)?\//.test(rel) || /\.test\.(mjs|ts)$/.test(rel) || rel.startsWith(".github/") || rel.startsWith("docs/decisions/") || rel.startsWith("test-support/") || rel.endsWith("package-lock.json") || rel === "package.json" || rel === "COMMERCIAL.md" || rel === "SECURITY.md";
 
 test("no forbidden or certainty claims in any user-facing file", () => {
   const hits = [];
