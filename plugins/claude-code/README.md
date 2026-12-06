@@ -4,8 +4,7 @@
 token or contract address before Claude helps you pay, trade with or approve it, plus the `genesis402` MCP server
 (`genesis402-mcp` from npm, pinned to **0.4.0**) that the skill calls.
 
-Status: **LOCAL/DEMO**. Validated with `claude plugin validate` and tested against a local fake rail. Not published.
-**Publishing is gated on genesis402-mcp 0.4.0 being on npm** (flag F-31-11). `/check/address` is live (F-31-8 resolved).
+Status: **LIVE**. Validated with `claude plugin validate`, backed by `genesis402-mcp@0.4.0` on npm (with quote guard, F-31-11 resolved), and `/check/address` live on the rail (F-31-8 resolved).
 
 ## Primary source
 - Plugin manifest and layout: https://code.claude.com/docs/en/plugins-reference (read 2026-10-06):
@@ -16,10 +15,9 @@ Status: **LOCAL/DEMO**. Validated with `claude plugin validate` and tested again
 - Checked with Claude Code **2.1.273** (`claude plugin validate`). The docs say `.mcp.json` entry checks need
   v2.1.281 or later, so on 2.1.273 the MCP entry was checked by this repo's tests instead.
 - MCP server: npm `genesis402-mcp`, pinned to **0.4.0** in `.mcp.json` (`genesis402_catalog`, `genesis402_call`,
-  quote-only unless the caller passes `payment_signature`). 0.4.0 carries the quote guard; it is not on npm yet, so
-  the tests run the 0.3.10 harness for the quote-only path.
+  quote-only unless the caller passes `payment_signature`). 0.4.0 is live on npm and carries the caller-signed quote guard.
 
-## Install (once the repo is public and 0.4.0 is on npm)
+## Install
 ```text
 /plugin marketplace add FTHTrading/genesis402-plugins
 /plugin install genesis402@genesis402
@@ -51,7 +49,7 @@ The skill looks for it in the live catalog first and uses `risk` ($0.25) only if
 `partial`, and branches on reason `code` (`OFAC_SDN_ADDRESS`, `EU_FSF_ADDRESS`, `UK_SANCTIONS_ADDRESS`, `LIST_STALE`,
 `SCAM_LIST_ADDRESS`, ...), never on text.
 
-`/check/address` is live (F-31-8 resolved). This plugin still waits for genesis402-mcp 0.4.0 on npm (F-31-11).
+`/check/address` is live (F-31-8 resolved), and `genesis402-mcp@0.4.0` is live on npm (F-31-11 resolved).
 
 ## Results
 Automated screen of public data by Genesis402 by UnyKorn, operated by UnyKorn LLC (Wyoming). Not advice, not KYC and
@@ -60,7 +58,7 @@ A pass carries the line: "A 'no match' means nothing was found in the lists name
 
 ## Develop
 ```bash
-npm install   # test harness only: genesis402-mcp@0.3.10 (until 0.4.0 is on npm) and the MCP client SDK
+npm install   # test harness: genesis402-mcp@0.4.0 and the MCP client SDK
 npm test      # manifest + claude plugin validate + the skill's tool flow against a fake rail on 127.0.0.1
 claude --plugin-dir . # try it locally
 ```

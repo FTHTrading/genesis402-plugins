@@ -1,5 +1,5 @@
 // Claude Code plugin: structure per code.claude.com/docs/en/plugins-reference, validated by the real
-// `claude plugin validate`, and the skill's tool flow exercised against the real genesis402-mcp@0.3.10 stdio server
+// `claude plugin validate`, and the skill's tool flow exercised against the real genesis402-mcp@0.4.0 stdio server
 // pointed at the local fake rail.
 import { test, describe, before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -15,10 +15,9 @@ import { startFakeRail, ADDR, fakePaymentHeader } from "../../../test-support/fa
 const PLUGIN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(PLUGIN, "../..");
 const read = (p) => fs.readFileSync(path.join(PLUGIN, p), "utf8");
-// The plugin pins genesis402-mcp 0.4.0 (it carries the quote guard; re-review I-R4). It is not on npm yet, so the flow
-// tests below run the 0.3.10 test harness to exercise the quote-only path; F-31-11 gates publish on 0.4.0.
+// The plugin pins genesis402-mcp 0.4.0 (it carries the quote guard; re-review I-R4).
 const MCP_PIN = "0.4.0";
-const MCP_HARNESS = "0.3.10";
+const MCP_HARNESS = "0.4.0";
 
 function frontmatter(md) {
   const m = md.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
@@ -121,7 +120,7 @@ async function connect(origin) {
   return client;
 }
 
-describe("the skill's tool flow on the real genesis402-mcp@0.3.10, fake rail, /check not live", () => {
+describe("the skill's tool flow on the real genesis402-mcp@0.4.0, fake rail, /check not live", () => {
   let rail; let client;
   before(async () => { rail = await startFakeRail(); client = await connect(rail.origin); });
   after(async () => { await client?.close(); await rail?.close(); });

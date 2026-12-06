@@ -8,13 +8,13 @@ Operated by UnyKorn LLC (Wyoming). Contact: kevan@unykorn.org
 
 | Folder | Framework | What it adds | Pays through | Status |
 |---|---|---|---|---|
-| `plugins/elizaos` | ElizaOS 1.x | action `CHECK_ADDRESS` | nothing by itself (no first-party x402 wallet in core 1.x); forwards a payment another plugin signed | LOCAL/DEMO |
-| `plugins/agentkit` | Coinbase AgentKit | action provider, action `check_address` | the AgentKit wallet provider's signer, Base mainnet, pinned to the quote by an x402 client policy | LOCAL/DEMO (tested against a typed stub of AgentKit) |
-| `plugins/claude-code` | Claude Code | skill `check-before-you-pay` + `genesis402-mcp@0.4.0` | the user's own wallet signs; Claude passes `payment_signature`; the server is started with `GENESIS402_LIVE=0` and an empty `GENESIS402_PAYER_KEY`; the quote guard is genesis402-mcp 0.4.0's own, not the shared core | LOCAL/DEMO; publish gated on 0.4.0 being on npm (F-31-11) |
-| `plugins/openclaw` | OpenClaw / ClawHub | skill `genesis402-check` | the user's own wallet signs; signature on stdin or in `GENESIS402_PAYMENT_SIGNATURE` | LOCAL/DEMO |
-| `plugins/langchain` | LangChain JS | tool `genesis402_check_address` | the caller's own x402 payer, if supplied, run on the core's guarded fetch | LOCAL/DEMO |
+| `plugins/elizaos` | ElizaOS 1.x | action `CHECK_ADDRESS` | nothing by itself (no first-party x402 wallet in core 1.x); forwards a payment another plugin signed | SOURCE READY (GitHub subdirectory install; tests passing) |
+| `plugins/agentkit` | Coinbase AgentKit | action provider, action `check_address` | the AgentKit wallet provider's signer, Base mainnet, pinned to the quote by an x402 client policy | SOURCE READY (GitHub subdirectory install; tested against a typed stub of AgentKit) |
+| `plugins/claude-code` | Claude Code | skill `check-before-you-pay` + `genesis402-mcp@0.4.0` | the user's own wallet signs; Claude passes `payment_signature`; the server is started with `GENESIS402_LIVE=0` and an empty `GENESIS402_PAYER_KEY`; the quote guard is genesis402-mcp 0.4.0's own, not the shared core | LIVE (`/plugin marketplace add FTHTrading/genesis402-plugins`, backed by `genesis402-mcp@0.4.0` on npm) |
+| `plugins/openclaw` | OpenClaw / ClawHub | skill `genesis402-check` | the user's own wallet signs; signature on stdin or in `GENESIS402_PAYMENT_SIGNATURE` | SOURCE READY (ClawHub skill; tests passing) |
+| `plugins/langchain` | LangChain JS | tool `genesis402_check_address` | the caller's own x402 payer, if supplied, run on the core's guarded fetch | SOURCE READY (GitHub subdirectory install; tests passing) |
 
-Nothing here is published. Each folder README records the framework's primary-source docs and versions.
+The Claude Code plugin installs directly from this repository using `genesis402-mcp@0.4.0` on npm. The ElizaOS, AgentKit, and LangChain packages build on `prepack` for direct GitHub or workspace install. Each folder README records the framework's primary-source docs and versions.
 
 ## Shared rules (enforced in `shared/check-core.mjs`, vendored byte-for-byte into the ElizaOS, AgentKit, LangChain and OpenClaw plugins; the Claude Code plugin relies on genesis402-mcp 0.4.0)
 - The first call never pays: it returns the price, payee and origin from the rail's x402 402 quote and says nothing
