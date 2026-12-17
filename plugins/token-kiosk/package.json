@@ -1,0 +1,51 @@
+{
+  "name": "genesis402-token-kiosk",
+  "version": "0.1.0",
+  "description": "Genesis402 by UnyKorn: GAIB Token Kiosk provider adapter for x402 stablecoin top-ups (Base and Arbitrum USDC/USDT), optional pre-payment payee checks, SIWE key creation, and OpenAI-compatible inference routing. Price shown before paying; never holds keys.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "author": "UnyKorn LLC <kevan@unykorn.org>",
+  "license": "MIT",
+  "homepage": "https://genesis402.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FTHTrading/genesis402-plugins.git",
+    "directory": "plugins/token-kiosk"
+  },
+  "keywords": [
+    "token-kiosk",
+    "gaib",
+    "x402",
+    "genesis402",
+    "base",
+    "arbitrum",
+    "llm-gateway"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"require('fs').cpSync('src/vendor','dist/vendor',{recursive:true})\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/token-kiosk.test.ts",
+    "test:live": "node --test test/live-contract.test.ts",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.1",
+    "typescript": "5.9.3"
+  }
+}

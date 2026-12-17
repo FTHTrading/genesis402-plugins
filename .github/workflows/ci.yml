@@ -19,7 +19,7 @@ jobs:
           node-version: '24'
       - name: Install plugin test dependencies
         run: |
-          for d in plugins/elizaos plugins/agentkit plugins/claude-code plugins/langchain; do
+          for d in plugins/elizaos plugins/agentkit plugins/claude-code plugins/langchain plugins/token-kiosk; do
             echo "Installing $d..."
             (cd "$d" && npm ci --no-audit --no-fund)
           done

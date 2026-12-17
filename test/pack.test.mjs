@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-for (const d of ["plugins/agentkit", "plugins/elizaos", "plugins/langchain"]) {
+for (const d of ["plugins/agentkit", "plugins/elizaos", "plugins/langchain", "plugins/token-kiosk"]) {
   test(`${d}: prepack builds, and npm pack lists dist/ and LICENSE`, () => {
     const dir = path.join(ROOT, d);
     const pkg = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8"));
