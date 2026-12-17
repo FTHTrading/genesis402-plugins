@@ -11,6 +11,7 @@ const VENDOR_TARGETS = [
   "plugins/elizaos/src/vendor",
   "plugins/agentkit/src/vendor",
   "plugins/langchain/src/vendor",
+  "plugins/token-kiosk/src/vendor",
   "plugins/openclaw/genesis402-check"
 ];
 const CORE_FILES = ["check-core.mjs", "check-core.d.mts"];
@@ -70,7 +71,7 @@ test("no source reads a key, secret, seed or mnemonic from env or settings (S5)"
 });
 
 test("every plugin folder README records its primary-source doc URL and version", () => {
-  for (const d of ["plugins/elizaos", "plugins/agentkit", "plugins/claude-code", "plugins/openclaw", "plugins/langchain"]) {
+  for (const d of ["plugins/elizaos", "plugins/agentkit", "plugins/claude-code", "plugins/openclaw", "plugins/langchain", "plugins/token-kiosk"]) {
     const p = path.join(ROOT, d, "README.md");
     assert.ok(fs.existsSync(p), `${d}/README.md missing`);
     const t = fs.readFileSync(p, "utf8");
@@ -81,14 +82,14 @@ test("every plugin folder README records its primary-source doc URL and version"
 });
 
 test("I-8: MIT LICENSE (UnyKorn LLC) at the root and in every package; license fields match", () => {
-  for (const d of [".", "plugins/elizaos", "plugins/agentkit", "plugins/langchain", "plugins/claude-code"]) {
+  for (const d of [".", "plugins/elizaos", "plugins/agentkit", "plugins/langchain", "plugins/token-kiosk", "plugins/claude-code"]) {
     const p = path.join(ROOT, d, "LICENSE");
     assert.ok(fs.existsSync(p), `${d}/LICENSE missing`);
     const t = fs.readFileSync(p, "utf8");
     assert.match(t, /^MIT License/);
     assert.match(t, /Copyright \(c\) 2026 UnyKorn LLC/);
   }
-  for (const d of ["plugins/elizaos", "plugins/agentkit", "plugins/langchain"]) {
+  for (const d of ["plugins/elizaos", "plugins/agentkit", "plugins/langchain", "plugins/token-kiosk"]) {
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, d, "package.json"), "utf8"));
     assert.equal(pkg.license, "MIT", d);
     assert.ok(pkg.files.includes("LICENSE"), `${d} files[] ships LICENSE`);
@@ -125,7 +126,7 @@ test("user-facing documents pass the rail's wording gate (M-R9)", () => {
   assert.deepEqual(hits, []);
 });
 test("every plugin README says x402 only (I-R2)", () => {
-  for (const d of ["plugins/elizaos", "plugins/agentkit", "plugins/claude-code", "plugins/openclaw", "plugins/langchain"]) {
+  for (const d of ["plugins/elizaos", "plugins/agentkit", "plugins/claude-code", "plugins/openclaw", "plugins/langchain", "plugins/token-kiosk"]) {
     assert.match(fs.readFileSync(path.join(ROOT, d, "README.md"), "utf8"), /x402 only/i, d);
   }
 });

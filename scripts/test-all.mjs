@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const suites = [["repo + shared core", "."], ["elizaos", "plugins/elizaos"], ["agentkit", "plugins/agentkit"], ["claude-code", "plugins/claude-code"], ["openclaw", "plugins/openclaw"], ["langchain", "plugins/langchain"]];
+const suites = [["repo + shared core", "."], ["elizaos", "plugins/elizaos"], ["agentkit", "plugins/agentkit"], ["claude-code", "plugins/claude-code"], ["openclaw", "plugins/openclaw"], ["langchain", "plugins/langchain"], ["token-kiosk", "plugins/token-kiosk"]];
 let failed = 0;
 for (const [name, dir] of suites) {
   const script = dir === "." ? "test:root" : "test";

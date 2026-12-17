@@ -13,6 +13,7 @@ Operated by UnyKorn LLC (Wyoming). Contact: kevan@unykorn.org
 | `plugins/claude-code` | Claude Code | skill `check-before-you-pay` + `genesis402-mcp@0.4.0` | the user's own wallet signs; Claude passes `payment_signature`; the server is started with `GENESIS402_LIVE=0` and an empty `GENESIS402_PAYER_KEY`; the quote guard is genesis402-mcp 0.4.0's own, not the shared core | LIVE (`/plugin marketplace add FTHTrading/genesis402-plugins`, backed by `genesis402-mcp@0.4.0` on npm) |
 | `plugins/openclaw` | OpenClaw / ClawHub | skill `genesis402-check` | the user's own wallet signs; signature on stdin or in `GENESIS402_PAYMENT_SIGNATURE` | SOURCE READY (ClawHub skill; tests passing) |
 | `plugins/langchain` | LangChain JS | tool `genesis402_check_address` | the caller's own x402 payer, if supplied, run on the core's guarded fetch | SOURCE READY (GitHub subdirectory install; tests passing) |
+| `plugins/token-kiosk` | GAIB Token Kiosk | provider adapter (`topupBalance`, `chatCompletion`, SIWE key helpers) | the caller's own x402 payer on Base or Arbitrum (USDC `eip3009` / USDT `permit2`) via guarded fetch, with optional pre-payment Genesis402 payee check | SOURCE READY (GitHub subdirectory install; tests passing) |
 
 The Claude Code plugin installs directly from this repository using `genesis402-mcp@0.4.0` on npm. The ElizaOS, AgentKit, and LangChain packages build on `prepack` for direct GitHub or workspace install. Each folder README records the framework's primary-source docs and versions.
 

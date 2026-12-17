@@ -10,12 +10,14 @@ const CHECK_TARGETS = [
 "plugins/elizaos/src/vendor",
 "plugins/agentkit/src/vendor",
 "plugins/langchain/src/vendor",
+"plugins/token-kiosk/src/vendor",
 "plugins/openclaw/genesis402-check",
 ];
 const EXTENDED_TARGETS = [
 "plugins/elizaos/src/vendor",
 "plugins/agentkit/src/vendor",
 "plugins/langchain/src/vendor",
+"plugins/token-kiosk/src/vendor",
 ];
 const CHECK_FILES = ["check-core.mjs", "check-core.d.mts"];
 const EXTENDED_FILES = [
