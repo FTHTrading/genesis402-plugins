@@ -173,20 +173,20 @@ function boundedClean(v: unknown, what: string): Record<string, unknown> | null 
     : { omitted: `The ${what} was larger than ${MAX_PASSTHROUGH_CHARS / 1024} KB and was omitted.` };
 }
 
-async function readJsonBounded(
+async function readBytesBounded(
   res: Response,
   maxBytes = MAX_BODY_BYTES
-): Promise<{ json: unknown; tooLarge?: boolean }> {
+): Promise<{ bytes: Uint8Array | null; tooLarge?: boolean }> {
   const len = Number(res.headers.get("content-length"));
   if (Number.isFinite(len) && len > maxBytes) {
     try {
-      await res.body?.cancel();
+      void res.body?.cancel();
     } catch {
       /* ignore */
     }
-    return { json: null, tooLarge: true };
+    return { bytes: null, tooLarge: true };
   }
-  if (!res.body) return { json: null };
+  if (!res.body) return { bytes: new Uint8Array(0) };
   const reader = res.body.getReader();
   const chunks: Uint8Array[] = [];
   let total = 0;
@@ -196,11 +196,11 @@ async function readJsonBounded(
     total += value.byteLength;
     if (total > maxBytes) {
       try {
-        await reader.cancel();
+        void reader.cancel();
       } catch {
         /* ignore */
       }
-      return { json: null, tooLarge: true };
+      return { bytes: null, tooLarge: true };
     }
     chunks.push(value);
   }
@@ -210,8 +210,18 @@ async function readJsonBounded(
     buf.set(chunk, offset);
     offset += chunk.byteLength;
   }
+  return { bytes: buf };
+}
+
+async function readJsonBounded(
+  res: Response,
+  maxBytes = MAX_BODY_BYTES
+): Promise<{ json: unknown; tooLarge?: boolean }> {
+  const { bytes, tooLarge } = await readBytesBounded(res, maxBytes);
+  if (tooLarge || !bytes) return { json: null, tooLarge: !!tooLarge };
+  if (bytes.byteLength === 0) return { json: null };
   try {
-    return { json: JSON.parse(new TextDecoder().decode(buf)) };
+    return { json: JSON.parse(new TextDecoder().decode(bytes)) };
   } catch {
     return { json: null };
   }
@@ -458,12 +468,27 @@ export function guardedTopupFetchFor(
     const res = await baseFetch(new Request(req, { redirect: "manual" }));
     if (isRedirect(res)) trip("error", redirectMessage(res.status));
     if (res.status === 402) {
-      const ch = decodeTopupChallenge(res.headers.get("payment-required"), await res.clone().json().catch(() => null));
-      const matched = ch && ch.accepts.some((lane) => laneMatches(lane, quoteAsPrice(quote)));
-      if (!matched) trip("quote_changed", QUOTE_CHANGED);
       const headers = new Headers(res.headers);
       headers.delete("www-authenticate");
-      return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+      let ch = decodeTopupChallenge(res.headers.get("payment-required"), null);
+      let passBody: BodyInit | null = res.body;
+      if (!ch) {
+        const bodyRead = await readBytesBounded(res, MAX_BODY_BYTES);
+        if (bodyRead.tooLarge || !bodyRead.bytes) return trip("quote_changed", QUOTE_CHANGED);
+        let parsedBody: unknown = null;
+        if (bodyRead.bytes.byteLength > 0) {
+          try {
+            parsedBody = JSON.parse(new TextDecoder().decode(bodyRead.bytes));
+          } catch {
+            parsedBody = null;
+          }
+        }
+        ch = decodeTopupChallenge(null, parsedBody);
+        passBody = new Uint8Array(bodyRead.bytes);
+      }
+      const matched = ch && ch.accepts.some((lane) => laneMatches(lane, quoteAsPrice(quote)));
+      if (!matched) trip("quote_changed", QUOTE_CHANGED);
+      return new Response(passBody, { status: res.status, statusText: res.statusText, headers });
     }
     return res;
   };
@@ -871,7 +896,32 @@ export async function topupBalance(input: TopupInput, options: TopupOptions = {}
     };
   }
 
-  const payRead = await readJsonBounded(payRes, MAX_BODY_BYTES);
+  let payRead: { json: unknown; tooLarge?: boolean };
+  try {
+    payRead = await readJsonBounded(payRes, MAX_BODY_BYTES);
+  } catch (err) {
+    if (guard.paymentSent) {
+      return {
+        status: "unknown",
+        paid: "unknown",
+        origin,
+        endpoint: TOPUP_PATH,
+        quote,
+        http_status: payRes.status,
+        message: `${MAY_BE_TAKEN} ${cleanText(err instanceof Error ? err.message : String(err))}`,
+      };
+    }
+    return {
+      status: "payment_failed",
+      paid: false,
+      origin,
+      endpoint: TOPUP_PATH,
+      quote,
+      http_status: payRes.status,
+      ...(payeeCheck ? { payeeCheck } : {}),
+      message: cleanText(err instanceof Error ? err.message : String(err)),
+    };
+  }
   if (payRead.tooLarge) {
     return guard.paymentSent
       ? { status: "unknown", paid: "unknown", origin, endpoint: TOPUP_PATH, quote, http_status: payRes.status, message: MAY_BE_TAKEN }
@@ -1193,6 +1243,12 @@ export async function chatCompletion(
   if (!options.bearerToken) return { status: "unauthorized", message: "bearerToken is required for inference." };
   if (!request.model || !Array.isArray(request.messages) || request.messages.length === 0) {
     return { status: "error", message: "model and messages are required." };
+  }
+  if (request.stream === true) {
+    return {
+      status: "error",
+      message: "Streaming (stream: true) is not supported by chatCompletion; omit stream or set stream: false.",
+    };
   }
   const baseFetch = options.fetch ?? fetch;
   let res: Response;
