@@ -589,4 +589,79 @@ describe("Token Kiosk adapter + x402 security guards", () => {
     assert.equal(typeof buildSiweMessage({ address: TEST_WALLET, nonce: "12345678" }), "string");
     assert.equal(typeof PAY_TO, "string");
   });
+
+  test("chatCompletion rejects stream: true locally without spending credits", async () => {
+    const res = await chatCompletion(
+      { model: "deepseek-v4.1-flash-1214", messages: [{ role: "user", content: "hi" }], stream: true },
+      { origin: kiosk.origin, bearerToken: "sk-test-token" }
+    );
+    assert.equal(res.status, "error");
+    assert.match(res.message, /Streaming/);
+  });
+
+  test("topupBalance returns paid: 'unknown' if paid response stream aborts mid-read", async () => {
+    const quoteRes = await quoteTopup({ amountUsd: "5.00" }, { origin: kiosk.origin });
+    assert.equal(quoteRes.status, "payment_required");
+    const quote = quoteRes.quote;
+    const sig = fakeEip3009Header("5000000", quote.network, quote.payTo, quote.asset);
+
+    const abortingFetch: typeof fetch = async (input, init) => {
+      const req = new Request(input, init);
+      if (req.headers.get("x-payment")) {
+        const stream = new ReadableStream({
+          start(controller) {
+            controller.error(new Error("socket closed mid-body"));
+          },
+        });
+        return new Response(stream, { status: 200, headers: { "content-type": "application/json" } });
+      }
+      return fetch(input, init);
+    };
+
+    const out = await topupBalance(
+      { amountUsd: "5.00" },
+      { origin: kiosk.origin, confirmUsd: "5.00", paymentSignature: sig, fetch: abortingFetch }
+    );
+    assert.equal(out.status, "unknown");
+    assert.equal(out.paid, "unknown");
+    assert.match(out.message, new RegExp(MAY_BE_TAKEN));
+  });
+
+  test("guardedTopupFetchFor bounds 402 body fallback and allows header-only 402 when header decodes", async () => {
+    const quoteRes = await quoteTopup({ amountUsd: "5.00" }, { origin: kiosk.origin });
+    assert.equal(quoteRes.status, "payment_required");
+    const quote = quoteRes.quote;
+
+    const oversizedBodyNoHeaderFetch: typeof fetch = async () =>
+      new Response(JSON.stringify({ pad: "x".repeat(300_000) }), {
+        status: 402,
+        headers: { "content-type": "application/json" },
+      });
+
+    const guard1 = guardedTopupFetchFor(kiosk.origin, quote, oversizedBodyNoHeaderFetch);
+    await assert.rejects(() => guard1.fetch(kiosk.origin + "/v1/topup", { method: "POST" }), new RegExp(QUOTE_CHANGED));
+
+    const headerChallenge = b64({
+      x402Version: 2,
+      accepts: [
+        {
+          scheme: "exact",
+          network: quote.network,
+          asset: quote.asset,
+          amount: quote.atomic,
+          payTo: quote.payTo,
+        },
+      ],
+    });
+    const headerWithOversizedBodyFetch: typeof fetch = async () =>
+      new Response(JSON.stringify({ pad: "x".repeat(300_000) }), {
+        status: 402,
+        headers: { "content-type": "application/json", "payment-required": headerChallenge },
+      });
+
+    const guard2 = guardedTopupFetchFor(kiosk.origin, quote, headerWithOversizedBodyFetch);
+    const res2 = await guard2.fetch(kiosk.origin + "/v1/topup", { method: "POST" });
+    assert.equal(res2.status, 402);
+    assert.equal(guard2.tripped, null);
+  });
 });
