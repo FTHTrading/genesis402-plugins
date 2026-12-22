@@ -4,7 +4,7 @@
 approves it. One action, `CHECK_ADDRESS`, returns **pass**, **review** or **block** with plain-language reasons from
 public sanctions, scam-list and on-chain signals. Price shown before you pay.
 
-Status: **LOCAL/DEMO**. Built and tested against a local fake rail. Not published.
+Status: **v0.1.0**. Unit tests run against a local fake rail. The live price quote is checked with free requests; no paid call is part of the test suite.
 
 ## Primary source
 - ElizaOS plugin and action interfaces: https://docs.elizaos.ai/plugins/reference (read 2026-10-06), checked by
@@ -13,7 +13,7 @@ Status: **LOCAL/DEMO**. Built and tested against a local fake rail. Not publishe
   https://docs.elizaos.ai/cli-reference/publish (name starts with `plugin-`, `images/logo.jpg` 400x400,
   `images/banner.jpg` 1280x640, `agentConfig` in package.json, repository as `github:owner/repo`).
 
-## Install (once published)
+## Install
 ```bash
 elizaos plugins add plugin-genesis402
 ```
@@ -42,7 +42,7 @@ Payment is **x402 only**: MPP payment credentials (`Authorization: Payment ...`)
 
 ## Endpoint
 The flagship is `POST /check/address` ($0.01), body `{"params": {"value": "<address>", "chain": "base", "ref": "<your id>"}}`,
-answering per the `/check` family spec (`agent-economy-2026-10/claude-code-repeat-checks.md` §1.3): `verdict`
+answering per the `/check` family spec: `verdict`
 (pass, review or block), `coverage` (full or partial), `reasons[]` as `{code, severity, source, detail}` with closed
 codes (`OFAC_SDN_ADDRESS`, `SCAM_LIST_ADDRESS`, `BAD_CHECKSUM`, `FORMAT_AMBIGUOUS`, `CONTRACT`,
 `PROXY_UPGRADEABLE`, `EOA`, `NO_ACTIVITY`), `sources[]`, `notice`, `subject.normalized`, `as_of`,
@@ -57,7 +57,7 @@ review (`SCAM_LIST_ADDRESS`); a list row that was not checked to review (`LIST_U
 `high_risk` and `medium_risk` to review (`RISK_SIGNAL`); `not_scored` to review (`NOT_SCORED`, coverage partial);
 `low_risk` to pass. `/risk` costs $0.25, above the $0.05 cap, so on that fallback the plugins quote but never pay.
 
-`/check/address` is live, so the publishing gate F-31-8 is resolved (checked by the opt-in live contract test,
+The live contract is checked by an opt-in test in the repository (
 `G402_LIVE_CONTRACT=1 node --test test/live-contract.test.mjs`).
 
 ## Results
