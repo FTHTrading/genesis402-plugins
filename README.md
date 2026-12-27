@@ -67,6 +67,6 @@ npm run sync-core     # copy shared/check-core.* into every plugin after editing
 ```
 Requires Node 22.18 or later (tests run TypeScript directly with Node's type stripping).
 
-Licence: MIT, copyright UnyKorn LLC (`LICENSE`); the ClawHub skill is published as MIT-0.
+Licence: copyright UnyKorn LLC, all rights reserved (`LICENSE`); the ClawHub skill is published as MIT-0.
 
 Process: FORGE task 31, see `.forge/`. Copy rules: `docs/decisions/ADR-0001-marketing-copy.md`.

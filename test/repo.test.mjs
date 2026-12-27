@@ -81,20 +81,20 @@ test("every plugin folder README records its primary-source doc URL and version"
   }
 });
 
-test("I-8: MIT LICENSE (UnyKorn LLC) at the root and in every package; license fields match", () => {
+test("I-8: all-rights-reserved LICENSE (UnyKorn LLC) at the root and in every package; license fields match", () => {
   for (const d of [".", "plugins/elizaos", "plugins/agentkit", "plugins/langchain", "plugins/token-kiosk", "plugins/claude-code"]) {
     const p = path.join(ROOT, d, "LICENSE");
     assert.ok(fs.existsSync(p), `${d}/LICENSE missing`);
     const t = fs.readFileSync(p, "utf8");
-    assert.match(t, /^MIT License/);
+    assert.match(t, /^Copyright \(c\) 2026 UnyKorn LLC\. All rights reserved\./);
     assert.match(t, /Copyright \(c\) 2026 UnyKorn LLC/);
   }
   for (const d of ["plugins/elizaos", "plugins/agentkit", "plugins/langchain", "plugins/token-kiosk"]) {
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, d, "package.json"), "utf8"));
-    assert.equal(pkg.license, "MIT", d);
+    assert.equal(pkg.license, "SEE LICENSE IN LICENSE", d);
     assert.ok(pkg.files.includes("LICENSE"), `${d} files[] ships LICENSE`);
   }
-  assert.equal(JSON.parse(fs.readFileSync(path.join(ROOT, "plugins/claude-code/.claude-plugin/plugin.json"), "utf8")).license, "MIT");
+  assert.equal(JSON.parse(fs.readFileSync(path.join(ROOT, "plugins/claude-code/.claude-plugin/plugin.json"), "utf8")).license, "SEE LICENSE IN LICENSE");
   assert.match(fs.readFileSync(path.join(ROOT, "plugins/openclaw/README.md"), "utf8"), /MIT-0/);
 });
 

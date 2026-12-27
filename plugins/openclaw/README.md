@@ -53,7 +53,7 @@ review (`SCAM_LIST_ADDRESS`); a list row that was not checked to review (`LIST_U
 `G402_LIVE_CONTRACT=1 node --test test/live-contract.test.mjs`).
 
 ## Licence note
-ClawHub publishes every skill as MIT-0. The rest of this repo is MIT.
+ClawHub publishes every skill as MIT-0. The rest of this repo is all rights reserved, see `LICENSE`.
 
 ## Results
 Automated screen of public data by Genesis402 by UnyKorn, operated by UnyKorn LLC (Wyoming). Not advice, not KYC and
