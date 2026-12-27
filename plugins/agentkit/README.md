@@ -86,4 +86,4 @@ npm install --no-save @coinbase/agentkit@0.10.4 && npm run typecheck:real
 ```
 
 ## Licence
-MIT, copyright UnyKorn LLC (`LICENSE`).
+Copyright UnyKorn LLC, all rights reserved. See `LICENSE`.

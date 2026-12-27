@@ -34,7 +34,7 @@ describe("manifest and layout", () => {
     assert.equal(p.displayName, "Genesis402 by UnyKorn");
     assert.match(p.version, /^\d+\.\d+\.\d+$/);
     assert.equal(p.author.email, "kevan@unykorn.org");
-    assert.equal(p.license, "MIT");
+    assert.equal(p.license, "SEE LICENSE IN LICENSE");
   });
   test(".mcp.json runs the pinned genesis402-mcp package with exactly GENESIS402_LIVE=0 and nothing else (I-1)", () => {
     const m = JSON.parse(read(".mcp.json"));
