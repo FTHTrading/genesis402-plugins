@@ -4,7 +4,7 @@
 before your agent pays, trades with or approves it. Returns **pass**, **review** or **block** (block only for an
 exact match on an official government list) with plain-language reasons. Price shown before you pay.
 
-Status: **LOCAL/DEMO**. Tested against a local fake rail. Not published. (Optional target: LangChain has no paid-tool
+Status: **v0.1.0**. Unit tests run against a local fake rail. The live price quote is checked with free requests; no paid call is part of the test suite. (Optional target: LangChain has no paid-tool
 marketplace, so this is a library for builders, not a listing.)
 
 ## Primary source
@@ -12,6 +12,11 @@ marketplace, so this is a library for builders, not a listing.)
   `tool(func, { name, description, schema })` with a zod schema and a snake_case name. The docs import `tool` from the
   `langchain` package (1.5.15 on npm), which re-exports it from `@langchain/core/tools`; this package depends only on
   `@langchain/core` **1.2.16** and `zod` **4.6.5**. Type-checked against those versions.
+
+## Install
+```bash
+npm install genesis402-langchain @langchain/core zod
+```
 
 ## Use
 ```ts
@@ -42,7 +47,7 @@ tool never holds or asks for private keys.
 
 ## Endpoint
 The flagship is `POST /check/address` ($0.01), body `{"params": {"value": "<address>", "chain": "base", "ref": "<your id>"}}`,
-answering per the `/check` family spec (`agent-economy-2026-10/claude-code-repeat-checks.md` §1.3): `verdict`
+answering per the `/check` family spec: `verdict`
 (pass, review or block), `coverage` (full or partial), `reasons[]` as `{code, severity, source, detail}` with closed
 codes (`OFAC_SDN_ADDRESS`, `SCAM_LIST_ADDRESS`, `BAD_CHECKSUM`, `FORMAT_AMBIGUOUS`, `CONTRACT`,
 `PROXY_UPGRADEABLE`, `EOA`, `NO_ACTIVITY`), `sources[]`, `notice`, `subject.normalized`, `as_of`,
@@ -57,7 +62,7 @@ review (`SCAM_LIST_ADDRESS`); a list row that was not checked to review (`LIST_U
 `high_risk` and `medium_risk` to review (`RISK_SIGNAL`); `not_scored` to review (`NOT_SCORED`, coverage partial);
 `low_risk` to pass. `/risk` costs $0.25, above the $0.05 cap, so on that fallback the plugins quote but never pay.
 
-`/check/address` is live, so the publishing gate F-31-8 is resolved (checked by the opt-in live contract test,
+The live contract is checked by an opt-in test in the repository (
 `G402_LIVE_CONTRACT=1 node --test test/live-contract.test.mjs`).
 
 ## Results
